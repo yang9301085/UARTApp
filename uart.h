@@ -26,5 +26,5 @@ typedef struct{
 /* 成功时，saved_tio 保存原配置，由调用者保留以便恢复。 */
 int uart_open(const char *dev, const uart_cfg_t *prag,
               struct termios *saved_tio);
-ssize_t uart_send();
+ssize_t uart_send(int fd, const void *buf, size_t len, int timeout_ms);
 #endif

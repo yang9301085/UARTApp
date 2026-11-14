@@ -2,7 +2,7 @@
 #include <termios.h>
 #include <unistd.h>
 #include <errno.h>
-
+#include <limits.h>
 #include "uart.h"
 
 int uart_open(const char *dev, const uart_cfg_t *prag,
@@ -88,4 +88,34 @@ int uart_open(const char *dev, const uart_cfg_t *prag,
     }
 
     return fd;
+}
+
+ssize_t uart_send(int fd, const void *buf, size_t len, int timeout_ms)
+{
+    if(fd<0)
+    {
+        errno = EBADF;
+        return -1;
+    }
+    if (timeout_ms<0)
+    {
+        errno = EINVAL;
+        return -1;
+    }
+    if (len>SSIZE_MAX)
+    {
+        errno = EINVAL;
+        return -1;
+    }
+    if (len==0)
+    {
+        return 0;
+    }
+    if (buf==NULL)
+    {
+        errno = EINVAL;
+        return -1;
+    }
+    
+    return -1;
 }

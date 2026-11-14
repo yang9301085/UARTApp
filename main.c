@@ -5,6 +5,8 @@
 
 #include "uart.h"
 
+#define FIELD_EQ(a, b, field) ((a).field == (b).field)
+
 int main()
 {
     int exit_status = 0;
@@ -62,12 +64,55 @@ int main()
 
     }
 
+    if(current_tio.c_ispeed!=B1000000)
+    {
+        fprintf(stderr, "uart config: in speed is unexpectedly set\n");
+        exit_status = 1;
+    }
+    if(current_tio.c_ospeed!=B1000000)
+    {
+        fprintf(stderr, "uart config: out speed is unexpectedly set\n");
+        exit_status = 1;
+    }
+
     if (tcsetattr(fd, TCSANOW, &old_tio) < 0)
     {
         perror("uart restore");
         exit_status=1;
     }
-    
+    else
+    {
+        struct termios restored_tio;
+        if (tcgetattr(fd, &restored_tio) < 0)
+        {
+            perror("uart restore readback");
+            exit_status = 1;
+        }
+        else
+        {
+            if (!FIELD_EQ(restored_tio, old_tio, c_iflag))
+            {
+                fprintf(stderr, "uart restore: c_iflag mismatch\n");
+                exit_status = 1;
+            }
+            if (!FIELD_EQ(restored_tio, old_tio, c_oflag))
+            {
+                fprintf(stderr, "uart restore: c_oflag mismatch\n");
+                exit_status = 1;
+            }
+            if (!FIELD_EQ(restored_tio, old_tio, c_cflag))
+            {
+                fprintf(stderr, "uart restore: c_cflag mismatch\n");
+                exit_status = 1;
+            }
+            if (!FIELD_EQ(restored_tio, old_tio, c_lflag))
+            {
+                fprintf(stderr, "uart restore: c_lflag mismatch\n");
+                exit_status = 1;
+            }
+        }
+    }
+
     fd=close(fd);
     if (fd<0)
     {
