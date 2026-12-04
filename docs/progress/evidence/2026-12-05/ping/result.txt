@@ -1,0 +1,12 @@
+OFFLINE parser checks PASS
+PLATFORM posix.uname_result(sysname='Linux', nodename='ATK-DLRK3568', release='4.19.232', version='#1 SMP Sat Nov 22 13:22:18 CST 2025', machine='aarch64')
+DEVICE /dev/ttyS9 BAUD 1000000 FORMAT 8N1; send_timeout_ms=100 receive_timeout_ms=80
+TX id=0 bytes=FF FF 00 02 01 FC uart_send=6 elapsed_ms=0.124
+NO_UNAMBIGUOUS_STATUS id=0
+TX id=1 bytes=FF FF 01 02 01 FB uart_send=6 elapsed_ms=0.297
+RX id=1 elapsed_ms=0.826 bytes=FF FF 01 02 00 FC
+FRAME status FF FF 01 02 00 FC
+MATCHED id=1 length=2 checksum=PASS ERROR=0x00 response_ms=1.553
+RESTORE_READBACK_CLOSE 0 errno 0
+PROJECT_FILES_UNCHANGED True
+EXIT_CODE 0

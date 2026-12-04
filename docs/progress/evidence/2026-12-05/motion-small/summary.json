@@ -1,0 +1,29 @@
+{
+  "completed": true,
+  "origin": 3071,
+  "milestones": [
+    {
+      "target": 3135,
+      "actual": 3133,
+      "seconds": 1.542,
+      "ERROR": 0
+    },
+    {
+      "target": 3007,
+      "actual": 3008,
+      "seconds": 2.965,
+      "ERROR": 0
+    },
+    {
+      "target": 3071,
+      "actual": 3070,
+      "seconds": 1.559,
+      "ERROR": 0
+    }
+  ],
+  "torque_initial": 0,
+  "torque_may_be_on": false,
+  "uart_restored": true,
+  "project_unchanged": true,
+  "sample_count": 141
+}

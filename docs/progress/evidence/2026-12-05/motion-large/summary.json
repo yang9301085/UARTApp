@@ -1,0 +1,74 @@
+{
+  "completed": true,
+  "origin": 3069,
+  "milestones": [
+    {
+      "cycle": 1,
+      "target": 3581,
+      "actual": 3580,
+      "seconds": 5.887,
+      "ERROR": 0
+    },
+    {
+      "cycle": 1,
+      "target": 2557,
+      "actual": 2558,
+      "seconds": 11.683,
+      "ERROR": 0
+    },
+    {
+      "cycle": 1,
+      "target": 3069,
+      "actual": 3068,
+      "seconds": 5.812,
+      "ERROR": 0
+    },
+    {
+      "cycle": 2,
+      "target": 3581,
+      "actual": 3580,
+      "seconds": 5.836,
+      "ERROR": 0
+    },
+    {
+      "cycle": 2,
+      "target": 2557,
+      "actual": 2558,
+      "seconds": 11.481,
+      "ERROR": 0
+    },
+    {
+      "cycle": 2,
+      "target": 3069,
+      "actual": 3068,
+      "seconds": 5.874,
+      "ERROR": 0
+    },
+    {
+      "cycle": 3,
+      "target": 3581,
+      "actual": 3580,
+      "seconds": 5.919,
+      "ERROR": 0
+    },
+    {
+      "cycle": 3,
+      "target": 2557,
+      "actual": 2558,
+      "seconds": 11.693,
+      "ERROR": 0
+    },
+    {
+      "cycle": 3,
+      "target": 3069,
+      "actual": 3068,
+      "seconds": 5.95,
+      "ERROR": 0
+    }
+  ],
+  "torque_initial": 0,
+  "torque_may_be_on": false,
+  "uart_restored": true,
+  "project_unchanged": true,
+  "sample_count": 1568
+}

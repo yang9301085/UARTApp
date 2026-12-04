@@ -1,0 +1,5 @@
+filled_bytes=65536; immediate_poll=0; revents=0x0
+timeout_ms=0 return=-1 errno=110 ETIMEDOUT=110 elapsed_ms=0.005 PASS
+timeout_ms=100 return=-1 errno=110 ETIMEDOUT=110 elapsed_ms=100.242 PASS
+drained_bytes=65536; no_extra_bytes=PASS
+exit_code=0

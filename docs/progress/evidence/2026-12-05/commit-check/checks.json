@@ -1,0 +1,47 @@
+[
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "gcc",
+      "-std=gnu11",
+      "-Wall",
+      "-Wextra",
+      "main.c",
+      "uart.c",
+      "-o",
+      "/tmp/uart-commit-check-njti1xhk/uart_check"
+    ],
+    "exit_code": 0,
+    "output": "/bin/sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8)\n"
+  },
+  {
+    "command": [
+      "gcc",
+      "-std=gnu11",
+      "-Wall",
+      "-Wextra",
+      "-I.",
+      "/tmp/uart-pipe-timeout-qozsdau_/test.c",
+      "uart.c",
+      "-o",
+      "/tmp/uart-commit-check-njti1xhk/pipe_check"
+    ],
+    "exit_code": 0,
+    "output": "/bin/sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8)\n"
+  },
+  {
+    "command": [
+      "/tmp/uart-commit-check-njti1xhk/pipe_check"
+    ],
+    "exit_code": 0,
+    "output": "filled_bytes=65536; immediate_poll=0; revents=0x0\ntimeout_ms=0 return=-1 errno=110 ETIMEDOUT=110 elapsed_ms=0.004 PASS\ntimeout_ms=100 return=-1 errno=110 ETIMEDOUT=110 elapsed_ms=100.231 PASS\ndrained_bytes=65536; no_extra_bytes=PASS\n"
+  }
+]
