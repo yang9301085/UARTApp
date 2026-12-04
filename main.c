@@ -62,17 +62,16 @@ int main()
             exit_status = 1;
         }
 
-    }
-
-    if(current_tio.c_ispeed!=B1000000)
-    {
-        fprintf(stderr, "uart config: in speed is unexpectedly set\n");
-        exit_status = 1;
-    }
-    if(current_tio.c_ospeed!=B1000000)
-    {
-        fprintf(stderr, "uart config: out speed is unexpectedly set\n");
-        exit_status = 1;
+        if (current_tio.c_ispeed != B1000000)
+        {
+            fprintf(stderr, "uart config: in speed is unexpectedly set\n");
+            exit_status = 1;
+        }
+        if (current_tio.c_ospeed != B1000000)
+        {
+            fprintf(stderr, "uart config: out speed is unexpectedly set\n");
+            exit_status = 1;
+        }
     }
 
     if (tcsetattr(fd, TCSANOW, &old_tio) < 0)
